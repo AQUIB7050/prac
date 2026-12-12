@@ -1,0 +1,4 @@
+INDEX VERSION 1.134+/Users/aquibahmed/Desktop/java_prac_2026/cp/.metadata/.plugins/org.eclipse.jdt.core
+2463753761.index
+1865797976.index
+3846355394.index

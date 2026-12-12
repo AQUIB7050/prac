@@ -1,0 +1,72 @@
+package mock1;
+
+import java.util.*;
+
+public class Mock1 {
+
+	public FulfillmentResult processOrder(List<OrderItem> items, Map<Integer, Integer> inventory) {
+		// Your implementation
+		
+		Map<Integer, Integer> availableStock = new HashMap<>(inventory);
+		List<OrderItem> readyToShip = new ArrayList<>();
+		List<OrderItem> backOrder = new ArrayList<>();
+		
+		
+		
+		
+		for(OrderItem item:items) {
+			
+			int aqty = availableStock.get(item.productId);
+			
+			int oqty = item.quantity;
+			
+			if(aqty == 0) {
+				backOrder.add(new OrderItem(item.productId, oqty));
+			}
+			else if(oqty>aqty) {
+				int rqty = oqty - aqty;
+				
+				
+				readyToShip.add(new OrderItem(item.productId, aqty));
+				
+				backOrder.add(new OrderItem(item.productId, rqty));
+				
+				availableStock.put(item.productId, 0);
+				
+				
+			}else {
+				int rqty = aqty-oqty;
+				availableStock.put(item.productId, rqty);
+				readyToShip.add(new OrderItem(item.productId, rqty));
+				
+			}
+			
+			
+			
+		}
+
+		return new FulfillmentResult(readyToShip, backOrder);
+	}
+
+}
+
+class OrderItem {
+	int productId;
+	int quantity;
+
+	public OrderItem(int productId, int quantity) {
+		this.productId = productId;
+		this.quantity = quantity;
+	}
+}
+
+class FulfillmentResult {
+	List<OrderItem> readyToShip;
+	List<OrderItem> backordered;
+
+	public FulfillmentResult(List<OrderItem> readyToShip, List<OrderItem> backordered) {
+		this.readyToShip = readyToShip;
+		this.backordered = backordered;
+	}
+	
+}

@@ -1,0 +1,24 @@
+package myPractic1;
+
+import java.util.*;
+
+public class Practice1 {
+
+	public List<Integer> getTopSellingProducts(List<OrderItem> items, int k) {
+		
+		HashMap<Integer, Integer> orders = new HashMap<>();
+		
+		for(OrderItem order:items) {
+			if(order.quantity <= 0) throw new IllegalArgumentException("Invalid Product Quantity");
+			
+			orders.put(order.productId, orders.getOrDefault(order.productId, 0) + order.quantity);
+		}
+		return null;
+	}
+
+}
+
+class OrderItem {
+	public int productId;
+	public int quantity;
+}

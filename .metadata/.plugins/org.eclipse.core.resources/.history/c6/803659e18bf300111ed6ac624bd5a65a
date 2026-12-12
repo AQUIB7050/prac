@@ -1,0 +1,51 @@
+package myPractice;
+
+import java.util.*;
+
+public class Practice {
+
+	public static void main(String[] args) {
+
+	}
+
+	public int processReturn(List<OrderItem> orderItems, List<ReturnRequest> requests) {
+		Map<Integer, Integer> returns = new HashMap<>();
+		
+		for(ReturnRequest req:requests) {
+			if(req.quantity <= 0) throw new IllegalArgumentException("Invalid Quanitity");
+			returns.put(req.productId, returns.getOrDefault(req.productId, 0) + req.quantity);
+		}
+		
+		Map<Integer, OrderItem> orders = new HashMap<>();
+		for(OrderItem order:orderItems) {
+			orders.put(order.productId, order);
+		}
+		
+		for(Map.Entry<Integer, Integer> entry:returns.entrySet()) {
+			if(!orders.containsKey(entry.getKey())) return 0;
+			
+			if(entry.getValue() +  orders.get(entry.getKey()).returnedQuantity > orders.get(entry.getKey()).purchasedQuantity) throw new IllegalArgumentException("Invalid Request");
+		}
+		
+		for(Map.Entry<Integer, Integer> entry:returns.entrySet()) {
+			OrderItem orderItem = orders.get(entry.getKey());
+			orderItem.returnedQuantity += entry.getValue();
+		}
+		
+		
+		return 1;
+	}
+
+}
+
+class ReturnRequest {
+	public int productId;
+	public int quantity;
+}
+
+class OrderItem {
+	public int productId;
+	public int purchasedQuantity;
+	public int returnedQuantity;
+	public int unitPrice;
+}

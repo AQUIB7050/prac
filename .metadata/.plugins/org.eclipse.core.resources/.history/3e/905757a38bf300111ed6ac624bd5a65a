@@ -1,0 +1,34 @@
+package myPractice;
+
+import java.util.*;
+
+public class Practice {
+
+	public static void main(String[] args) {
+
+	}
+
+	public int processReturn(List<OrderItem> orderItems, List<ReturnRequest> requests) {
+		Map<Integer, Integer> returns = new HashMap<>();
+		
+		for(ReturnRequest req:requests) {
+			returns.put(req.productId, returns.getOrDefault(req.productId, 0) + req.quantity);
+		}
+		
+		
+		return 0;
+	}
+
+}
+
+class ReturnRequest {
+	public int productId;
+	public int quantity;
+}
+
+class OrderItem {
+	public int productId;
+	public int purchasedQuantity;
+	public int returnedQuantity;
+	public int unitPrice;
+}
